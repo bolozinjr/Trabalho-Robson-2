@@ -1,0 +1,26 @@
+FROM python:3.11-slim
+
+# Instalar dependências necessárias do Prolog
+RUN apt-get update && \
+    apt-get install -y swi-prolog && \
+    apt-get clean
+
+# Criar diretório da aplicação
+WORKDIR /app
+
+# Copiar arquivos
+COPY ./api.py /app/api.py
+COPY ./consulta.pl /app/consulta.pl
+COPY ./requirements.txt /app/requirements.txt
+COPY ./run.sh /app/run.sh
+
+# Instalar bibliotecas Python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Permitir execução do script
+RUN chmod +x /app/run.sh
+
+# Porta usada pelo Flask
+EXPOSE 5000
+
+CMD ["/app/run.sh"]
